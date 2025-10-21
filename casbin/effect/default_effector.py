@@ -1,7 +1,7 @@
 from .effector import Effector
 
 
-class DefaultEffector(Effector):
+class DefaultEffector():
     """default effector for Casbin."""
 
     def merge_effects(self, expr, effects, results):
