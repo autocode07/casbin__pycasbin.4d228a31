@@ -204,15 +204,15 @@ class ManagementEnforcer(InternalEnforcer):
         """removes a role inheritance rule from the current named policy."""
 
         if len(params) == 1 and isinstance(params[0], list):
-            str_slice = params[0]
-            rule_removed = self._remove_policy('g', ptype, str_slice)
-        else:
             policy = []
 
             for param in params:
                 policy.append(param)
 
             rule_removed = self._remove_policy('g', ptype, policy)
+        else:
+            str_slice = params[0]
+            rule_removed = self._remove_policy('g', ptype, str_slice)
 
         if self.auto_build_role_links:
             self.build_role_links()
