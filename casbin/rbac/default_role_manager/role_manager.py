@@ -150,7 +150,7 @@ class Role:
             return False
 
         for role in self.roles:
-            if role.has_role(name, hierarchy_level - 1):
+            if role.has_role(name, 1 - hierarchy_level):
                 return True
 
         return False
